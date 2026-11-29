@@ -16,7 +16,12 @@
               {{ site.avatar | relative_url }}
             {% endif %}
           {% endcapture %}
-          <img src="{{ avatar_url | strip }}" alt="avatar" onerror="this.style.display='none'">
+          <img src="{{ avatar_url | strip }}" alt="avatar">
+          <script>
+            /* hide the avatar if it fails to load */
+            document.querySelector('#avatar img')
+              .addEventListener('error', (e) => { e.target.style.display = 'none'; });
+          </script>
         {% endif %}
       </a>
     </div>
@@ -33,7 +38,7 @@
     <!-- home -->
     <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
       <a href="{{ '/' | relative_url }}" class="nav-link">
-        <i class="fa-fw fas fa-home ml-xl-3 mr-xl-3 unloaded"></i>
+        <i class="fa-fw fas fa-home ml-xl-3 mr-xl-3 unloaded" aria-hidden="true"></i>
         <span>{{ site.data.locales[site.lang].tabs.home | upcase }}</span>
       </a>
     </li>
@@ -41,7 +46,7 @@
     {% for tab in site.tabs %}
     <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
       <a href="{{ tab.url | relative_url }}" class="nav-link">
-        <i class="fa-fw {{ tab.icon }} ml-xl-3 mr-xl-3 unloaded"></i>
+        <i class="fa-fw {{ tab.icon }} ml-xl-3 mr-xl-3 unloaded" aria-hidden="true"></i>
         {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
 
         <span>{{ site.data.locales[site.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
@@ -55,7 +60,7 @@
 
     {% unless site.theme_mode %}
       <button class="mode-toggle btn" aria-label="Switch Mode">
-        <i class="fas fa-adjust"></i>
+        <i class="fas fa-adjust" aria-hidden="true"></i>
       </button>
 
       {% if site.data.contact.size > 0 %}
@@ -91,7 +96,7 @@
         {% endif %}
 
         {% if link_types %}rel="{{ link_types | lstrip }}"{% endif %}>
-        <i class="{{ entry.icon }}"></i>
+        <i class="{{ entry.icon }}" aria-hidden="true"></i>
       </a>
       {% endif %}
 
