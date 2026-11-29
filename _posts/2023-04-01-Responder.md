@@ -16,8 +16,8 @@ published: true
 Sin duda una máquina muy completa donde tocaremos cracking de contraseñas, probaremos ataques de **LFI** (Local File Inclusion) y más...
 
 <div>
-    <img src="https://img.shields.io/badge/Sistema-Windows-blue" alt="Sistema-Windows-blue" />
-    <img src="https://img.shields.io/badge/Dificultad-VeryEasy-brightgreen" alt="Dificultad-VeryEasy-brightgreen" /> 
+    <img src="https://img.shields.io/badge/Sistema-Windows-blue" alt="Sistema-Windows-blue" width="114" height="20" />
+    <img src="https://img.shields.io/badge/Dificultad-VeryEasy-brightgreen" alt="Dificultad-VeryEasy-brightgreen" width="122" height="20" /> 
 </div>
 
 # Resolución
@@ -36,7 +36,7 @@ Nos asignan en este ejercicio la IP **10.10.15.28**
 
 Iniciamos la máquina pulsando sobre el botón
 
-![Botón Spawn Machine](spawn_machine.png)
+![Botón Spawn Machine](spawn_machine.png){: width="209" height="60" }
 
 Tras unos cuantos segundos (en ocasiones puede tardar más) se habrá iniciado correctamente la máquina y nos mostrará la dirección ip de la *máquina víctima*. En nuestro caso será **10.129.230.9**
 
@@ -50,7 +50,7 @@ settarget 10.129.230.9 Responder
 
 De esta manera tendremos siempre bien referenciada la *máquina víctima* en la parte superior de la pantalla en la Polybar:
 
-![settarget](settarget.png)
+![settarget](settarget.png){: width="357" height="51" }
 
 ### Ping
 
@@ -62,7 +62,7 @@ ping -c 1 10.129.230.9
 
 Como resultado obtenemos lo siguiente de lo cual destacatemos el TTL y el número de paquetes enviados / recibidos:
 
-![Ping](ping.png)
+![Ping](ping.png){: width="620" height="167" }
 
 * `TTL = 127`
 : Este valor (cercano a 128) indica que nos encontramos ante una máquina **Windows**
@@ -109,7 +109,7 @@ nmap -p- -sS --min-rate 5000 -n -Pn -vvv --open 10.129.230.9 -oG allPorts
 
 El resultado del comando ejecutado sería el siguiente:
 
-![NMAP sS](nmap_ss.png)
+![NMAP sS](nmap_ss.png){: width="815" height="455" }
 
 Hay numerosos puertos abiertos, entre ellos el **puerto 445** al que nos hacía referencia la pregunta de la mini-flag #2
 
@@ -141,7 +141,7 @@ nmap -sCV -p80,p5985,p7680 10.129.230.9 -oN targeted
 
 El resultado del comando ejecutado sería el siguiente:
 
-![NMAP sCV](nmap_scv.png)
+![NMAP sCV](nmap_scv.png){: width="965" height="377" }
 
 ## Reconocimiento del Puerto 80
 
@@ -149,7 +149,7 @@ El resultado del comando ejecutado sería el siguiente:
 
 Haciendo uso de la herramienta **whatweb** exploramos la dirección IP obteniendo el siguiente resultado:
 
-![Reconocimiento con Whatweb](whatweb.png)
+![Reconocimiento con Whatweb](whatweb.png){: width="1864" height="98" }
 
 * Llama especialmente la atención un **Redirect** a la web `http://unika.htb` que al no estar contemplada en el `/etc/hosts` no resuelve el dominio.
 
@@ -171,7 +171,7 @@ Cuando tratamos de navegar a la dirección `http://10.129.230.9` se aplica un **
 
 3. Guardar y Cerrar => Comprobar que ahora si muestra contenido la web
 
-![Añadida IP al /etc/hosts](etc-hosts.png)
+![Añadida IP al /etc/hosts](etc-hosts.png){: width="618" height="298" }
 
 ### Wappalyzer
 
@@ -179,11 +179,11 @@ Con la extensión **Wappalyzer** podemos analizar desde el navegador los servici
 
 Esta es ahora la apariencia que tiene la web:
 
-![Web](web.png)
+![Web](web.png){: width="1896" height="999" }
 
 Y estas son las tecnologías que Wappalyzer ha reconocido:
 
-![Wappalyzer](wappalyzer.png)
+![Wappalyzer](wappalyzer.png){: width="493" height="491" }
 
 ### Descubrimiento con Gobuster
 
@@ -213,7 +213,7 @@ gobuster dir -u http://unika.htb -w /usr/share/wordlists/dirbuster/directory-lis
 
 El resultado del análisis muestras ciertos ficheros con código de **respuesta 200 OK** que son los que a priori son más interesantes.
 
-![Exploración con Gobuster](gobuster-200.png)
+![Exploración con Gobuster](gobuster-200.png){: width="522" height="339" }
 
 Exploramos el `/index.php` con un `curl http://unika.htb/index.php > index.php` para redireccionar la salida a un fichero y lo exploramos con **nvim** que nos permite formatear el código.
 
@@ -242,7 +242,7 @@ Buscamos ahora interceptar el Username y el Hash de la petición que hagamos des
 
 Al instante en nuestra terminal con **responder** a la escucha recibiremos lo que esperamos:
 
-![Responder](responder-result.png)
+![Responder](responder-result.png){: width="1860" height="197" }
 
 ## Password crack
 
@@ -267,12 +267,12 @@ Para ello usaremos la herramienta `evil-winrm` y ejecutaremos:
 
 Y estamos dentro !
 
-![Evil WINRM](evil.png)
+![Evil WINRM](evil.png){: width="1396" height="249" }
 
 Nos toca explorar el directorio en busca de la **flag** aunque explorando un poquito veremos que la flag.txt se encuentra en `C:\Users\mike\Desktop\flag.txt`
 
 # Flag
-![Root Flag](https://img.shields.io/badge/RootFlag-ea81b7afddd03efaa0945333ed147fac-red)
+![Root Flag](https://img.shields.io/badge/RootFlag-ea81b7afddd03efaa0945333ed147fac-red){: width="278" height="20" }
 
 ## Tasks
 

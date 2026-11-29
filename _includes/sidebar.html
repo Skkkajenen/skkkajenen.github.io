@@ -16,7 +16,7 @@
               {{ site.avatar | relative_url }}
             {% endif %}
           {% endcapture %}
-          <img src="{{ avatar_url | strip }}" alt="avatar">
+          <img src="{{ avatar_url | strip }}" alt="avatar" width="300" height="300">
           <script>
             /* hide the avatar if it fails to load */
             document.querySelector('#avatar img')

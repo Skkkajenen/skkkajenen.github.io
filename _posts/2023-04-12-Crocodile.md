@@ -17,8 +17,8 @@ Seguimos con la serie de **Starting Point** de [HackTheBox][htb]. En esta máqui
 En estas máquinas el nivel de detalle del presente **write-up** es mayor ya que se pretende dar un **'paso a paso'** para principiantes más que una simple guía para un usuario algo avanzado. Además, durante la explotación de la máquina tendremos que ir respondiendo a preguntas que ayudarán en el camino hasta la consecución. En este caso son **9** las preguntas a responder. y éstas se añadirán al final del **write-up**.
 
 <div>
-    <img src="https://img.shields.io/badge/Sistema-Linux-orange" alt="Sistema-Linux-orange" />
-    <img src="https://img.shields.io/badge/Dificultad-VeryEasy-brightgreen" alt="Dificultad-VeryEasy-brightgreen" />
+    <img src="https://img.shields.io/badge/Sistema-Linux-orange" alt="Sistema-Linux-orange" width="94" height="20" />
+    <img src="https://img.shields.io/badge/Dificultad-VeryEasy-brightgreen" alt="Dificultad-VeryEasy-brightgreen" width="122" height="20" />
 </div>
 
 # Resolución
@@ -36,7 +36,7 @@ Puede trascurrir hasta 2 minutos en reconocer la web que estamos conectados por 
 
 Iniciamos la máquina pulsando sobre el botón
 
-![Botón Spawn Machine](spawn_machine.png)
+![Botón Spawn Machine](spawn_machine.png){: width="209" height="60" }
 
 Tras unos cuantos segundos (en ocasiones puede tardar más) se habrá iniciado correctamente la máquina y nos mostrará la dirección ip de la *máquina víctima*. En nuestro caso será **10.129.143.21**
 
@@ -48,7 +48,7 @@ Haciendo uso de la herramienta previamente establecida en la ZSHRC llamada '*set
 settarget 10.129.143.21 Crocodile
 ~~~
 
-![settarget](settarget.png)
+![settarget](settarget.png){: width="361" height="52" }
 
 De esta manera en la Polybar superior tendremos siempre bien referenciada la *máquina víctima*
 
@@ -62,7 +62,7 @@ ping -c 1 10.129.143.21
 
 Como resultado obtenemos lo siguiente de lo cual destacatemos el TTL y el número de paquetes enviados / recibidos:
 
-![Ping](ping.png)
+![Ping](ping.png){: width="616" height="165" }
 
 * `TTL = 63`
 : Este valor (cercano a 64) indica que nos encontramos ante una máquina **Linux**
@@ -109,7 +109,7 @@ nmap -p- -sS --min-rate 5000 -n -Pn -vvv --open 10.129.143.21 -oG allPorts
 
 El resultado del comando ejecutado sería el siguiente:
 
-![NMAP sS](nmap_ss.png)
+![NMAP sS](nmap_ss.png){: width="737" height="390" }
 
 Observamos que tiene unicamente un **puerto abierto**, se trata del **puerto 80**.
 
@@ -141,7 +141,7 @@ nmap -sCV -p21,80 10.129.143.21 -oN targeted
 
 El resultado del comando ejecutado sería el siguiente:
 
-![NMAP sCV](nmap_scv.png)
+![NMAP sCV](nmap_scv.png){: width="976" height="636" }
 
 Este escaneo ha aportado información para la consecución de la máquina:
 
@@ -161,11 +161,11 @@ Este escaneo ha aportado información para la consecución de la máquina:
 
 * Cerramos conexión con `exit`
 
-![FTP](ftp.png)
+![FTP](ftp.png){: width="837" height="651" }
 
 Listamos el contenido de ambos ficheros con `cat allow*`
 
-![Files](files.png)
+![Files](files.png){: width="460" height="374" }
 
 A priori, podemos pensar que se trata de usuarios válidos a nivel de sistema y sus correspondientes contraseñas
 
@@ -175,7 +175,7 @@ Entramos en la web desde el navegador `http://10.129.143.21`. Vemos una landing 
 
 Con `whatweb` vemos la información que obtenemos:
 
-![whatweb](whatweb.png)
+![whatweb](whatweb.png){: width="1857" height="78" }
 
 Trataremos de localizar ficheros PHP usando la herramienta **gobuster**
 
@@ -199,7 +199,7 @@ gobuster dir -u http://10.129.143.21/ -w /usr/share/wordlists/dirbuster/director
 * `-x php`
 : Indicamos que queremos localizar ficheros con extensión **php**
 
-![gobuster](gobuster.png)
+![gobuster](gobuster.png){: width="1177" height="624" }
 
 Nos encuentra con código de estado 200 (OK) un par de ficheros:
 
@@ -211,7 +211,7 @@ Volvemos al navegador para ver la pinta que tiene ahora ese *login* => `http://1
 
 Vemos un simple formulario de login
 
-![login](login.png)
+![login](login.png){: width="350" height="266" }
 
 Probaremos las distintas parejas de usuario y contraseña que habíamos obtenido en el FTP.
 
@@ -223,11 +223,11 @@ Probaremos las distintas parejas de usuario y contraseña que habíamos obtenido
 |admin|rKXM59ESxesUFHAd|✅|
 
 La última de los user-pass nos da acceso a un dashboard que contiene la flag
-![dashboard](dashboard.png)
+![dashboard](dashboard.png){: width="1892" height="953" }
 
 ## Flag
 
-![Root Flag](https://img.shields.io/badge/RootFlag-c7110277ac44d78b6a9fff2232434d16-red)
+![Root Flag](https://img.shields.io/badge/RootFlag-c7110277ac44d78b6a9fff2232434d16-red){: width="280" height="20" }
 
 ## Tasks
 

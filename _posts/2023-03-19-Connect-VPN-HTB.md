@@ -25,15 +25,15 @@ En esta guía te explico paso a paso y sin ninguna complicación los pasos que t
 
 Entramos a la web de [Hack The Box][htb] y localizamos en la zona superior derecha el botón **Connect to HTB**
 
-![Paso_1](1.png)
+![Paso_1](1.png){: width="1824" height="1020" }
 
 Se nos desplegará un menú similar a este
 
-![Paso_2](2.png)
+![Paso_2](2.png){: width="512" height="601" }
 
 Damos click en el grupo que nos interese, en este caso de ejemplo elegimos **Starting Point** y veremos un menú en el que tendremos **dos opciones**. Te detallo cuales son:
 
-![Paso_3](3.png)
+![Paso_3](3.png){: width="502" height="619" }
 
 * OpenVPN ⭐️
 : Esta será la opción elegida. Requiere (como hemos adelantado) un sistema Linux corriendo sobre una máquina virtual en la que necesitaremos tener instalada una versión de **OpenVPN** (OpenSource). Puedes visitar su web [aquí][openvpn]
@@ -43,20 +43,20 @@ Damos click en el grupo que nos interese, en este caso de ejemplo elegimos **Sta
 
 Ya dentro de OpenVPN tendremos para elegir la región y el servidor
 
-![Paso_4](4.png)
+![Paso_4](4.png){: width="475" height="752" }
 
 Las opciones que se nos despliegan las opciones de:
 * VPN Access
     * EU - Starting Point ⭐️
     * US - Starting Point
 
-![Paso_5](5.png)
+![Paso_5](5.png){: width="342" height="220" }
 
 Seleccionamos EU para el caso de Europa, y US en cualquier otro caso
 
 En cuanto al VPN Server elegimos el que menos usuarios:
 
-![Paso_6](6.png)
+![Paso_6](6.png){: width="339" height="110" }
 
 > En función de la ocupación existente, [Hack The Box][htb] pondrá a disposición de los usuarios 1, 2 o más servidores para cada una de las áreas (Starting Point, etc.)
 {: .prompt-info}
@@ -65,11 +65,11 @@ El protocolo, a priori, elegiremos el **UDP 1337**. Si dicho protocolo nos prese
 
 Daremos click en el botón de **Download VPN**
 
-![Paso_7](7.png)
+![Paso_7](7.png){: width="333" height="66" }
 
 Se nos descargará un fichero con extensión **.ovpn** compuesto por el área para la que descargamos el fichero (en nuestro caso **starting_point**) seguido de un guión bajo **'_'** y nuestro nombre de usuario en HTB. Algo tal que así.
 
-![Paso_8](8.png)
+![Paso_8](8.png){: width="312" height="52" }
 
 Este fichero tiene todo lo necesario para conectarnos directamente usando [OpenVPN][openvpn]
 
@@ -90,7 +90,7 @@ Para MAC: Abrimos Terminal y ejecutamos los siguientes comandos:
 2. `python3 -m http.server 8080`
     : Con esto servimos todo el contenido de la carpeta donde estemos situados a través del **puerto 8080** por el **protocolo HTTP**
 
-![Paso_9](9.png)
+![Paso_9](9.png){: width="909" height="148" }
 
 Ahora nos cambiamos a nuestra **máquina virtual** y nos movemos al directorio donde queramos descargar el fichero. Para ello ejecutaremos:
 
@@ -103,24 +103,24 @@ wget http://192.168.1.67:8080/starting_point_Skkkajenen.ovpn
 
 Si todo va bien se descargará de manera casi instantánea y veremos esto:
 
-![Paso_10](10.png)
+![Paso_10](10.png){: width="1802" height="229" }
 
 Y aquí concluiría el proceso de configuración de la **VPN** de [HTB][htb] en nuestra **máquina virtual** ¿Sencillo? Pues ahora toca hacer una conexión para comprobar que efectivamente todo está como debería.
 
 En el mismo directorio donde tenemos descargado el fichero **.ovpn** ejecutamos lo siguiente:
 
-![Paso_11](11.png)
+![Paso_11](11.png){: width="599" height="33" }
 
 > La inclusión del comando **sudo** aplica privilegios a la ejecución de la conexión
 {: prompt-info}
 
 Comenzará la conexión que puede tomar desde unos cuantos segundos hasta un par de minutos. Si la conexión tarda más convendría acabar con el proceso (`ctrl + c`) y revisar.
 
-![Paso_12](12.png)
+![Paso_12](12.png){: width="1085" height="1048" }
 
 También en la interfaz de [Hack The Box][htb] aparecerá como **Conectado**
 
-![Paso_13](13.png)
+![Paso_13](13.png){: width="595" height="610" }
 
 Y a partir de aquí ya podemos comenzar a trabajar con las máquinas 😉
 
