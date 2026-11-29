@@ -14,7 +14,7 @@ published: true
 
 Seguimos con la serie de **Starting Point** de [HackTheBox][htb]. En esta máquina **Linux** combinaremos la exploración a través de dos servicios (**FTP** y **WEB**) para acabar obteniendo credenciales y así acceder a un panel a priori no visible. Aquí se empieza a uscar el desarrollar habilidades de **OSINT**.
 
-En estas máquinas el nivel de detalle del presente **write-up** es mayor ya que se pretende dar un **'paso a paso'** para principiantes más que una simple guía para un usuario algo avanzado. Además, durante la explotación de la máquina tendremos que ir respondiendo a preguntas que ayudarán en el camino hasta la consecución. En este caso son **9** las preguntas a responder. y éstas se añadirán al final del **write-up**.
+En estas máquinas el nivel de detalle del presente **write-up** es mayor ya que se pretende dar un **‘paso a paso’** para principiantes más que una simple guía para un usuario algo avanzado. Además, durante la explotación de la máquina tendremos que ir respondiendo a preguntas que ayudarán en el camino hasta la consecución. En este caso son **9** las preguntas a responder. y éstas se añadirán al final del **write-up**.
 
 <div>
     <img src="https://img.shields.io/badge/Sistema-Linux-orange" alt="Sistema-Linux-orange" width="94" height="20" />
@@ -42,7 +42,7 @@ Tras unos cuantos segundos (en ocasiones puede tardar más) se habrá iniciado c
 
 ### Settarget
 
-Haciendo uso de la herramienta previamente establecida en la ZSHRC llamada '*settarget*' dejaremos anotada la IP y nombre de la *máquina víctima* en la parte superior de la Polybar para tener así mayor eficacia. La sintaxis es: `settarget (IP_VICTIMA) (NOMBRE_MAQUINA_VICTIMA)`
+Haciendo uso de la herramienta previamente establecida en la ZSHRC llamada ‘*settarget*’ dejaremos anotada la IP y nombre de la *máquina víctima* en la parte superior de la Polybar para tener así mayor eficacia. La sintaxis es: `settarget (IP_VICTIMA) (NOMBRE_MAQUINA_VICTIMA)`
 
 ~~~bash
 settarget 10.129.143.21 Crocodile
@@ -105,7 +105,7 @@ nmap -p- -sS --min-rate 5000 -n -Pn -vvv --open 10.129.143.21 -oG allPorts
 : Un puerto principalmente puede estar **Abierto**, **Cerrado** o **Filtrado**. En un principio nos centraremos en aquellos que están **Abiertos**
 
 * `-oG allPorts`
-: Salida del resultado en un fichero llamado ***allPorts*** en formato *'grepable'* lo cual aportará ventajas a la hora de tratarlo posteriormente
+: Salida del resultado en un fichero llamado ***allPorts*** en formato *‘grepable’* lo cual aportará ventajas a la hora de tratarlo posteriormente
 
 El resultado del comando ejecutado sería el siguiente:
 
@@ -248,7 +248,7 @@ Estas **Tasks** hacen las funciones de *mini-flags* y ayudan guiando la resoluci
 5. After connecting to the FTP server anonymously, what command can we use to download the files we find on the FTP server?
 : `get`
 
-6. What is one of the higher-privilege sounding usernames in 'allowed.userlist' that we download from the FTP server?
+6. What is one of the higher-privilege sounding usernames in ‘allowed.userlist’ that we download from the FTP server?
 : `admin`
 
 7. What version of Apache HTTP Server is running on the target host?

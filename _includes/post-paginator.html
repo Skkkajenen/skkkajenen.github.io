@@ -53,12 +53,12 @@
       <!-- hide number -->
       {% if i < pre and left_ellipsis == false %}
         <li class="page-item disabled">
-          <span class="page-link btn-box-shadow">...</span>
+          <span class="page-link btn-box-shadow">…</span>
         </li>
         {% assign left_ellipsis = true %}
       {% elsif i > next and right_ellipsis == false %}
         <li class="page-item disabled">
-          <span class="page-link btn-box-shadow">...</span>
+          <span class="page-link btn-box-shadow">…</span>
         </li>
         {% assign right_ellipsis = true %}
       {% endif %}

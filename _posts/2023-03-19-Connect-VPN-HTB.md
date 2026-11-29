@@ -67,7 +67,7 @@ Daremos click en el botón de **Download VPN**
 
 ![Paso_7](7.png){: width="333" height="66" }
 
-Se nos descargará un fichero con extensión **.ovpn** compuesto por el área para la que descargamos el fichero (en nuestro caso **starting_point**) seguido de un guión bajo **'_'** y nuestro nombre de usuario en HTB. Algo tal que así.
+Se nos descargará un fichero con extensión **.ovpn** compuesto por el área para la que descargamos el fichero (en nuestro caso **starting_point**) seguido de un guión bajo **‘_’** y nuestro nombre de usuario en HTB. Algo tal que así.
 
 ![Paso_8](8.png){: width="312" height="52" }
 

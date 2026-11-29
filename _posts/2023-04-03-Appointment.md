@@ -40,7 +40,7 @@ Tras unos cuantos segundos (en ocasiones puede tardar más) se habrá iniciado c
 
 ### Settarget
 
-Haciendo uso de la herramienta previamente establecida en la ZSHRC llamada '*settarget*' dejaremos anotada la IP y nombre de la *máquina víctima* en la parte superior de la Polybar para tener así mayor eficacia. La sintaxis es: `settarget (IP_VICTIMA) (NOMBRE_MAQUINA_VICTIMA)`
+Haciendo uso de la herramienta previamente establecida en la ZSHRC llamada ‘*settarget*’ dejaremos anotada la IP y nombre de la *máquina víctima* en la parte superior de la Polybar para tener así mayor eficacia. La sintaxis es: `settarget (IP_VICTIMA) (NOMBRE_MAQUINA_VICTIMA)`
 
 ~~~bash
 settarget 10.129.29.33 Appointment
@@ -103,7 +103,7 @@ nmap -p- -sS --min-rate 5000 -n -Pn -vvv --open 10.129.29.33 -oG allPorts
 : Un puerto principalmente puede estar **Abierto**, **Cerrado** o **Filtrado**. En un principio nos centraremos en aquellos que están **Abiertos**
 
 * `-oG allPorts`
-: Salida del resultado en un fichero llamado ***allPorts*** en formato *'grepable'* lo cual aportará ventajas a la hora de tratarlo posteriormente
+: Salida del resultado en un fichero llamado ***allPorts*** en formato *‘grepable’* lo cual aportará ventajas a la hora de tratarlo posteriormente
 
 El resultado del comando ejecutado sería el siguiente:
 
@@ -244,7 +244,7 @@ Estas **Tasks** hacen las funciones de *mini-flags* y ayudan guiando la resoluci
 7. What is a folder called in web-application terminology?
 : `directory`
 
-8. What is the HTTP response code is given for 'Not Found' errors?
+8. What is the HTTP response code is given for ‘Not Found’ errors?
 : `404`
 
 9. Gobuster is one tool used to brute force directories on a webserver. What switch do we use with Gobuster to specify we're looking to discover directories, and not subdomains?
