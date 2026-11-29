@@ -218,7 +218,7 @@
       {% endif %}
 
       {% capture _label %}
-        <span data-label-text="{{ _label_text | strip }}"><i class="{{ _label_icon }}"></i></span>
+        <span data-label-text="{{ _label_text | strip }}"><i class="{{ _label_icon }}" aria-hidden="true"></i></span>
       {% endcapture %}
 
       {% assign _new_content = _new_content | append: _snippet
@@ -226,7 +226,7 @@
           | append: _label
           | append: '<button aria-label="copy" data-title-succeed="'
           | append: site.data.locales[site.lang].post.button.copy_code.succeed
-          | append: '"><i class="far fa-clipboard"></i></button></div>'
+          | append: '"><i class="far fa-clipboard" aria-hidden="true"></i></button></div>'
           | append: '<div class="highlight"><code>'
       %}
 
@@ -258,7 +258,7 @@
       {% endif %}
 
       {% assign id = snippet | split: '"' | first %}
-      {% capture anchor %}<a href="#{{ id }}" class="anchor text-muted"><i class="fas fa-hashtag"></i></a>{% endcapture %}
+      {% capture anchor %}<a href="#{{ id }}" class="anchor text-muted"><i class="fas fa-hashtag" aria-hidden="true"></i></a>{% endcapture %}
 
       {% assign left = snippet | split: mark_end | first %}
       {% assign right = snippet | slice: left.size, snippet.size %}

@@ -9,6 +9,8 @@
     static get DARK_MODE() { return "dark"; }
     static get LIGHT_MODE() { return "light"; }
     static get ID() { return "mode-toggle"; }
+    /* same values as --main-bg in each color scheme */
+    static get THEME_COLORS() { return { light: "#ffffff", dark: "#1b1b1e" }; }
 
     constructor() {
       if (this.hasMode) {
@@ -22,6 +24,8 @@
           }
         }
       }
+
+      this.updateThemeColor();
 
       let self = this;
 
@@ -42,6 +46,7 @@
           self.clearMode();
         }
 
+        self.updateThemeColor();
         self.notify();
 
       });
@@ -85,6 +90,13 @@
       sessionStorage.removeItem(ModeToggle.MODE_KEY);
     }
 
+    /* keep the browser UI color in sync with the mode on screen */
+    updateThemeColor() {
+      const color = ModeToggle.THEME_COLORS[this.modeStatus];
+      document.querySelectorAll('meta[name="theme-color"]')
+        .forEach((meta) => meta.setAttribute("content", color));
+    }
+
     /* Notify another plugins that the theme mode has changed */
     notify() {
       window.postMessage({
@@ -122,6 +134,7 @@
       }
     }
 
+    toggle.updateThemeColor();
     toggle.notify();
 
   } /* flipMode() */

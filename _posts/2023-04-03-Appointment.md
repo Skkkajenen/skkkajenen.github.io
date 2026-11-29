@@ -15,8 +15,8 @@ published: true
 **Appointment** es la quinta de las máquinas de **Starting Point** en [HackTheBox][htb] y la primera del segundo bloque que se nos habilita tras haber completado con éxito las primeras cuatro máquinas. Es una máquina **Linux** en la que está corriendo un servidor **Apache** con un formulario de login vulnerable a **SQL Injection** el cual tendremos que comprometer para llegar a obtener la **flag**. Además, durante la explotación de la máquina tendremos que ir respondiendo a preguntas que ayudarán en el camino hasta la consecución. En este caso son **10** las preguntas a responder.
 
 <div>
-    <img src="https://img.shields.io/badge/Sistema-Linux-orange" alt="Sistema-Linux-orange" />
-    <img src="https://img.shields.io/badge/Dificultad-VeryEasy-brightgreen" alt="Dificultad-VeryEasy-brightgreen" />
+    <img src="https://img.shields.io/badge/Sistema-Linux-orange" alt="Sistema-Linux-orange" width="94" height="20" />
+    <img src="https://img.shields.io/badge/Dificultad-VeryEasy-brightgreen" alt="Dificultad-VeryEasy-brightgreen" width="122" height="20" />
 </div>
 
 # Resolución
@@ -34,19 +34,19 @@ Puede trascurrir hasta 2 minutos en reconocer la web que estamos conectados por 
 
 Iniciamos la máquina pulsando sobre el botón
 
-![Botón Spawn Machine](spawn_machine.png)
+![Botón Spawn Machine](spawn_machine.png){: width="209" height="60" }
 
 Tras unos cuantos segundos (en ocasiones puede tardar más) se habrá iniciado correctamente la máquina y nos mostrará la dirección ip de la *máquina víctima*. En nuestro caso será **10.129.29.33**
 
 ### Settarget
 
-Haciendo uso de la herramienta previamente establecida en la ZSHRC llamada '*settarget*' dejaremos anotada la IP y nombre de la *máquina víctima* en la parte superior de la Polybar para tener así mayor eficacia. La sintaxis es: `settarget (IP_VICTIMA) (NOMBRE_MAQUINA_VICTIMA)`
+Haciendo uso de la herramienta previamente establecida en la ZSHRC llamada ‘*settarget*’ dejaremos anotada la IP y nombre de la *máquina víctima* en la parte superior de la Polybar para tener así mayor eficacia. La sintaxis es: `settarget (IP_VICTIMA) (NOMBRE_MAQUINA_VICTIMA)`
 
 ~~~bash
 settarget 10.129.29.33 Appointment
 ~~~
 
-![settarget](settarget.png)
+![settarget](settarget.png){: width="357" height="54" }
 
 De esta manera en la Polybar superior tendremos siempre bien referenciada la *máquina víctima*
 
@@ -60,7 +60,7 @@ ping -c 1 10.129.61.206
 
 Como resultado obtenemos lo siguiente de lo cual destacatemos el TTL y el número de paquetes enviados / recibidos:
 
-![Ping](ping.png)
+![Ping](ping.png){: width="635" height="174" }
 
 * `TTL = 63`
 : Este valor (cercano a 64) indica que nos encontramos ante una máquina **Linux**
@@ -103,11 +103,11 @@ nmap -p- -sS --min-rate 5000 -n -Pn -vvv --open 10.129.29.33 -oG allPorts
 : Un puerto principalmente puede estar **Abierto**, **Cerrado** o **Filtrado**. En un principio nos centraremos en aquellos que están **Abiertos**
 
 * `-oG allPorts`
-: Salida del resultado en un fichero llamado ***allPorts*** en formato *'grepable'* lo cual aportará ventajas a la hora de tratarlo posteriormente
+: Salida del resultado en un fichero llamado ***allPorts*** en formato *‘grepable’* lo cual aportará ventajas a la hora de tratarlo posteriormente
 
 El resultado del comando ejecutado sería el siguiente:
 
-![NMAP sS](nmap_ss.png)
+![NMAP sS](nmap_ss.png){: width="739" height="356" }
 
 Observamos que tiene unicamente un **puerto abierto**, se trata del **puerto 80**.
 
@@ -133,7 +133,7 @@ nmap -sCV -p80 10.129.29.33 -oN targeted
 
 El resultado del comando ejecutado sería el siguiente:
 
-![NMAP sCV](nmap_scv.png)
+![NMAP sCV](nmap_scv.png){: width="954" height="260" }
 
 Este escaneo ha aportado información para la consecución de la máquina:
 
@@ -146,7 +146,7 @@ Este escaneo ha aportado información para la consecución de la máquina:
 
 Haciendo uso de la herramienta **whatweb** exploramos la dirección IP obteniendo el siguiente resultado:
 
-![Reconocimiento con Whatweb](whatweb.png)
+![Reconocimiento con Whatweb](whatweb.png){: width="1862" height="84" }
 
 * No hay información que a priori sea sustancioso
 
@@ -158,7 +158,7 @@ Haciendo uso de la herramienta **whatweb** exploramos la dirección IP obteniend
 
 Tratamos de acceder a la web desde la dirección IP dada: `http://10.129.29.33`. Esta es ahora la apariencia que tiene la web:
 
-![Web](web.png)
+![Web](web.png){: width="1534" height="888" }
 
 Observamos un típico formulario de entrada de **login** y **password**. El botón de `Forgot Password?` no funciona
 
@@ -168,7 +168,7 @@ Con la extensión **Wappalyzer** podemos analizar desde el navegador los servici
 
 Y estas son las tecnologías que Wappalyzer ha reconocido:
 
-![Wappalyzer](wappalyzer.png)
+![Wappalyzer](wappalyzer.png){: width="498" height="546" }
 
 ## Explorando directorios y ficheros con GoBuster
 
@@ -188,7 +188,7 @@ gobuster dir -u http://10.129.29.33/ -w /usr/share/wordlists/dirbuster/directory
 * `-t 20`
 : `-t` indica el número de hilos a utilizar (**por defecto 10** si no se indica otro valor)
 
-![GoBuster](gobuster.png)
+![GoBuster](gobuster.png){: width="1095" height="546" }
 
 El resultado no revela nada especialmente de interés.
 
@@ -210,14 +210,14 @@ Probamos con un listado de inyecciones básicas:
 * `') or '1'='1--`
 * `') or ('1'='1--`
 
-![Flag](flag.png)
+![Flag](flag.png){: width="727" height="206" }
 
 ### Explicación de la inyección SQL => `' or 1=1--`
 
 Aplicado sobre el campo password, aplicando un `'` al principio se puede decir que cierra con un *vacío* el campo del password y le une un `or` con una función que es siempre `true` como es el `1=1`. Finalmente se añaden un doble guión `--` al final para que no interprete lo que haya predefinido después.
 
 # Flag
-![Root Flag](https://img.shields.io/badge/RootFlag-e3d0796d002a446c0e622226f42e9672-red)
+![Root Flag](https://img.shields.io/badge/RootFlag-e3d0796d002a446c0e622226f42e9672-red){: width="286" height="20" }
 
 ## Tasks
 
@@ -244,7 +244,7 @@ Estas **Tasks** hacen las funciones de *mini-flags* y ayudan guiando la resoluci
 7. What is a folder called in web-application terminology?
 : `directory`
 
-8. What is the HTTP response code is given for 'Not Found' errors?
+8. What is the HTTP response code is given for ‘Not Found’ errors?
 : `404`
 
 9. Gobuster is one tool used to brute force directories on a webserver. What switch do we use with Gobuster to specify we're looking to discover directories, and not subdomains?
