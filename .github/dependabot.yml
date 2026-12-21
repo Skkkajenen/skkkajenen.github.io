@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Las Actions están fijadas por SHA: sin esto no recibirían parches.
+  # Las gemas ya las cubren las actualizaciones de seguridad de Dependabot.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
