@@ -189,6 +189,7 @@ exclude:
   - '*.gemspec'
   - tools
   - README.md
+  - CLAUDE.md
   - CHANGELOG.md
   - LICENSE
   - gulpfile.js
