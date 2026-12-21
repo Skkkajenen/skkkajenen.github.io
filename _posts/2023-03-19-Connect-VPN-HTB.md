@@ -92,6 +92,9 @@ Para MAC: Abrimos Terminal y ejecutamos los siguientes comandos:
 
 ![Paso_9](9.png){: width="909" height="148" }
 
+> Mientras el servidor esté activo, **cualquier equipo de tu red** puede ver y descargar todo lo que haya en esa carpeta. Es mejor mover el fichero **.ovpn** a una carpeta vacía y lanzar el servidor desde ahí, hacerlo solo en una red de confianza y pararlo con `ctrl + c` en cuanto termine la descarga. El **.ovpn** contiene tu clave privada: no lo compartas con nadie.
+{: .prompt-warning }
+
 Ahora nos cambiamos a nuestra **máquina virtual** y nos movemos al directorio donde queramos descargar el fichero. Para ello ejecutaremos:
 
 ```python
