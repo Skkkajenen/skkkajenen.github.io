@@ -17,8 +17,8 @@ Seguimos con la serie de **Starting Point** de [HackTheBox][htb]. En esta máqui
 En estas máquinas el nivel de detalle del presente **write-up** es mayor ya que se pretende dar un **‘paso a paso’** para principiantes más que una simple guía para un usuario algo avanzado. Además, durante la explotación de la máquina tendremos que ir respondiendo a preguntas que ayudarán en el camino hasta la consecución. En este caso son **9** las preguntas a responder. y éstas se añadirán al final del **write-up**.
 
 <div>
-    <img src="https://img.shields.io/badge/Sistema-Linux-orange" alt="Sistema-Linux-orange" width="94" height="20" />
-    <img src="https://img.shields.io/badge/Dificultad-VeryEasy-brightgreen" alt="Dificultad-VeryEasy-brightgreen" width="122" height="20" />
+    <img src="../../badges/sistema-linux.svg" alt="Sistema-Linux-orange" width="94" height="20" />
+    <img src="../../badges/dificultad-veryeasy.svg" alt="Dificultad-VeryEasy-brightgreen" width="122" height="20" />
 </div>
 
 # Resolución
@@ -227,7 +227,7 @@ La última de los user-pass nos da acceso a un dashboard que contiene la flag
 
 ## Flag
 
-![Root Flag](https://img.shields.io/badge/RootFlag-c7110277ac44d78b6a9fff2232434d16-red){: width="280" height="20" }
+![Root Flag](../../badges/flag-crocodile-root.svg){: width="280" height="20" }
 
 ## Tasks
 
