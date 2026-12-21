@@ -56,7 +56,7 @@ google_site_verification:               # fill in to your verification string
 # The end of `jekyll-seo-tag` settings
 
 google_analytics:
-  id: G-HQNK7E4WCQ    # fill in your Google Analytics ID
+  id:                 # vacío a propósito: /privacidad/ declara que no hay analítica
   # Google Analytics pageviews report settings
   pv:
     proxy_endpoint:   # fill in the Google Analytics superProxy endpoint of Google App Engine
