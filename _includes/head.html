@@ -4,6 +4,15 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <!--
+    Only first-party resources. Inline scripts are blocked: put them in /assets/js.
+    Embeds, comments, analytics, Mermaid or MathJax would need changes here.
+  -->
+  {% if site.img_cdn contains '//' %}
+    {% assign img_origin = site.img_cdn | split: '/' | slice: 0, 3 | join: '/' | prepend: ' ' %}
+  {% endif %}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:{{ img_origin }}; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
   {% if page.layout == 'home' or page.layout == 'post' %}
