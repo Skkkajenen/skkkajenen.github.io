@@ -120,7 +120,7 @@ assets:
     env:    # [development|production]
 
 pwa:
-  enabled: true   # the option for PWA feature
+  enabled: false  # retirada: assets/js/pwa/sw.js da de baja el service worker ya instalado
 
 paginate: 10
 
