@@ -2,7 +2,11 @@
 
 source "https://rubygems.org"
 
-gem "jekyll-theme-chirpy", "~> 5.5", ">= 5.5.2"
+# Pinned: _includes, _layouts, _sass and assets are copies of this exact version.
+gem "jekyll-theme-chirpy", "5.5.2"
+
+# Liquid needs it and it is no longer a default gem since Ruby 3.4.
+gem "bigdecimal"
 
 group :test do
   gem "html-proofer", "~> 3.18"

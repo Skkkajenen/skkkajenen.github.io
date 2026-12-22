@@ -1,3 +1,7 @@
+# Librerías servidas desde el propio dominio (assets/lib).
+# Son los ficheros originales de npm (bootstrap-toc, de su repo) sin modificar.
+# Mermaid, MathJax y countUp no están incluidos: ningún post los usa.
+
 # fonts
 
 webfonts: /assets/lib/fonts/main.css
@@ -5,11 +9,11 @@ webfonts: /assets/lib/fonts/main.css
 # Libraries
 
 jquery:
-  js: /assets/lib/jquery-3.6.0/jquery.min.js
+  js: /assets/lib/jquery-3.6.1/jquery.min.js
 
 bootstrap:
-  css: /assets/lib/bootstrap-4.6.1/bootstrap.min.css
-  js: /assets/lib/bootstrap-4.6.1/bootstrap.bundle.min.js
+  css: /assets/lib/bootstrap-4.6.2/bootstrap.min.css
+  js: /assets/lib/bootstrap-4.6.2/bootstrap.bundle.min.js
 
 bootstrap-toc:
   css: /assets/lib/bootstrap-toc-1.0.1/bootstrap-toc.min.css
@@ -21,18 +25,12 @@ fontawesome:
 search:
   js: /assets/lib/simple-jekyll-search-1.10.0/simple-jekyll-search.min.js
 
-mermaid:
-  js: /assets/lib/mermaid-9.1.7/mermaid.min.js
-
 dayjs:
   js:
-    common: /assets/lib/dayjs-1.10.7/dayjs.min.js
-    locale: /assets/lib/dayjs-1.10.7/locale/en.min.js
-    relativeTime: /assets/lib/dayjs-1.10.7/plugin/relativeTime.min.js
-    localizedFormat: /assets/lib/dayjs-1.10.7/plugin/localizedFormat.min.js
-
-countup:
-  js: /assets/lib/countup.js-1.9.3/countUp.min.js
+    common: /assets/lib/dayjs-1.11.6/dayjs.min.js
+    locale: /assets/lib/dayjs-1.11.6/locale/:LOCALE.js
+    relativeTime: /assets/lib/dayjs-1.11.6/plugin/relativeTime.js
+    localizedFormat: /assets/lib/dayjs-1.11.6/plugin/localizedFormat.js
 
 magnific-popup:
   css: /assets/lib/magnific-popup-1.1.0/magnific-popup.css
@@ -42,10 +40,4 @@ lazysizes:
   js: /assets/lib/lazysizes-5.3.2/lazysizes.min.js
 
 clipboard:
-  js: /assets/lib/clipboard-2.0.9/clipboard.min.js
-
-polyfill:
-  js: /assets/lib/polyfill-v3-es6/polyfill.min.js
-
-mathjax:
-  js: /assets/lib/mathjax-3.2.0/tex-chtml.js
+  js: /assets/lib/clipboard-2.0.11/clipboard.min.js

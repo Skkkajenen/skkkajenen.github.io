@@ -16,8 +16,8 @@ published: true
 Sin duda una máquina muy completa donde tocaremos cracking de contraseñas, probaremos ataques de **LFI** (Local File Inclusion) y más...
 
 <div>
-    <img src="https://img.shields.io/badge/Sistema-Windows-blue" alt="Sistema-Windows-blue" width="114" height="20" />
-    <img src="https://img.shields.io/badge/Dificultad-VeryEasy-brightgreen" alt="Dificultad-VeryEasy-brightgreen" width="122" height="20" /> 
+    <img src="../../badges/sistema-windows.svg" alt="Sistema-Windows-blue" width="114" height="20" />
+    <img src="../../badges/dificultad-veryeasy.svg" alt="Dificultad-VeryEasy-brightgreen" width="122" height="20" /> 
 </div>
 
 # Resolución
@@ -272,7 +272,7 @@ Y estamos dentro !
 Nos toca explorar el directorio en busca de la **flag** aunque explorando un poquito veremos que la flag.txt se encuentra en `C:\Users\mike\Desktop\flag.txt`
 
 # Flag
-![Root Flag](https://img.shields.io/badge/RootFlag-ea81b7afddd03efaa0945333ed147fac-red){: width="278" height="20" }
+![Root Flag](../../badges/flag-responder-root.svg){: width="278" height="20" }
 
 ## Tasks
 

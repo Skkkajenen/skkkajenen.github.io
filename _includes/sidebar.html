@@ -17,11 +17,7 @@
             {% endif %}
           {% endcapture %}
           <img src="{{ avatar_url | strip }}" alt="avatar" width="300" height="300">
-          <script>
-            /* hide the avatar if it fails to load */
-            document.querySelector('#avatar img')
-              .addEventListener('error', (e) => { e.target.style.display = 'none'; });
-          </script>
+          <script src="{{ '/assets/js/avatar-fallback.js' | relative_url }}"></script>
         {% endif %}
       </a>
     </div>

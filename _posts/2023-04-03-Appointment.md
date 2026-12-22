@@ -15,8 +15,8 @@ published: true
 **Appointment** es la quinta de las máquinas de **Starting Point** en [HackTheBox][htb] y la primera del segundo bloque que se nos habilita tras haber completado con éxito las primeras cuatro máquinas. Es una máquina **Linux** en la que está corriendo un servidor **Apache** con un formulario de login vulnerable a **SQL Injection** el cual tendremos que comprometer para llegar a obtener la **flag**. Además, durante la explotación de la máquina tendremos que ir respondiendo a preguntas que ayudarán en el camino hasta la consecución. En este caso son **10** las preguntas a responder.
 
 <div>
-    <img src="https://img.shields.io/badge/Sistema-Linux-orange" alt="Sistema-Linux-orange" width="94" height="20" />
-    <img src="https://img.shields.io/badge/Dificultad-VeryEasy-brightgreen" alt="Dificultad-VeryEasy-brightgreen" width="122" height="20" />
+    <img src="../../badges/sistema-linux.svg" alt="Sistema-Linux-orange" width="94" height="20" />
+    <img src="../../badges/dificultad-veryeasy.svg" alt="Dificultad-VeryEasy-brightgreen" width="122" height="20" />
 </div>
 
 # Resolución
@@ -217,7 +217,7 @@ Probamos con un listado de inyecciones básicas:
 Aplicado sobre el campo password, aplicando un `'` al principio se puede decir que cierra con un *vacío* el campo del password y le une un `or` con una función que es siempre `true` como es el `1=1`. Finalmente se añaden un doble guión `--` al final para que no interprete lo que haya predefinido después.
 
 # Flag
-![Root Flag](https://img.shields.io/badge/RootFlag-e3d0796d002a446c0e622226f42e9672-red){: width="286" height="20" }
+![Root Flag](../../badges/flag-appointment-root.svg){: width="286" height="20" }
 
 ## Tasks
 
